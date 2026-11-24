@@ -4,7 +4,7 @@
 // reemplazan por los leads reales de "byDate" (días no listados = 0).
 // Después de "until" se usan los datos de la planilla normalmente.
 const CONV_OVERRIDES = {
-  'Dr Eduardo - Google': {
+  'Dr.Eduardo - Google': {
     until: '2026-11-20',
     byDate: { '2026-11-17': 4, '2026-11-18': 1, '2026-11-19': 2, '2026-11-20': 2 }, // 9 leads
   },
