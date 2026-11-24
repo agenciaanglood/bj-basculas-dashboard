@@ -1,3 +1,27 @@
+// ─── Corrección manual de conversiones ──────────────────────────────────────
+// Para cuentas cuyo seguimiento de conversiones estuvo mal configurado.
+// Hasta la fecha "until" (inclusive), las conversiones de la planilla se
+// reemplazan por los leads reales de "byDate" (días no listados = 0).
+// Después de "until" se usan los datos de la planilla normalmente.
+const CONV_OVERRIDES = {
+  'Dr Eduardo - Google': {
+    until: '2026-11-20',
+    byDate: { '2026-11-17': 4, '2026-11-18': 1, '2026-11-19': 2, '2026-11-20': 2 }, // 9 leads
+  },
+};
+
+function applyConvOverride(sheetName, rows) {
+  const ov = CONV_OVERRIDES[sheetName];
+  if (!ov) return rows;
+  const out = rows.map(r => r.date <= ov.until ? { ...r, conv: ov.byDate[r.date] || 0 } : r);
+  // Si algún día con leads no tiene fila en la planilla, se agrega sin costo
+  const seen = new Set(rows.map(r => r.date));
+  for (const [date, conv] of Object.entries(ov.byDate)) {
+    if (!seen.has(date)) out.push({ date, cost: 0, imp: 0, clics: 0, conv });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date));
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -52,9 +76,9 @@ export default async function handler(req, res) {
           conv:  parseFloat(row[5]) || 0,
         });
 
-    const rows = (sheetData.values || []).slice(1)
+    const rows = applyConvOverride(sheetName, (sheetData.values || []).slice(1)
       .map(parseRow)
-      .filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r.date));
+      .filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r.date)));
 
     res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate');
     return res.status(200).json({ rows });
