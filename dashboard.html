@@ -294,19 +294,14 @@
 // IMPORTANTE: los valores "sheet" deben coincidir EXACTAMENTE con el nombre
 // de la pestaña en Google Sheets (mayúsculas y espacios incluidos).
 const ACCOUNTS = {
-  '/bjbasculas':    { sources: [{ sheet: 'BJ BASCULAS - Google',     channel: 'google' }], name: 'BJ Básculas',   subtitle: 'Google Ads · México',          color: '#4f8ef7', budgetKey: 'budget_bjbasculas' },
   '/gmmuebles':     { sources: [{ sheet: 'GM Muebles - Google',      channel: 'google' }], name: 'GM Muebles',    subtitle: 'Google Ads · México',          color: '#10b981', budgetKey: 'budget_gmmuebles' },
   '/drmiguel':      { sources: [{ sheet: 'Miguel Barnes - Google',   channel: 'google' },
                                  { sheet: 'Miguel Barnes - Facebook', channel: 'meta'   }], name: 'Miguel Barnes', subtitle: 'Google Ads + Meta Ads · Clínica', color: '#8b5cf6', budgetKey: 'budget_drmiguel' },
   '/servimex':      { sources: [{ sheet: 'Servimex - Google',        channel: 'google' }], name: 'Servimex',      subtitle: 'Google Ads · México',          color: '#f59e0b', budgetKey: 'budget_servimex' },
-  '/dentalimplant': { sources: [{ sheet: 'Dentarte TJ - Google',     channel: 'google' }], name: 'Dentarte TJ',   subtitle: 'Google Ads · Clínica',         color: '#06b6d4', budgetKey: 'budget_dentalimplant' },
   '/segomuebles':   { sources: [{ sheet: 'Sego Muebles - Google',    channel: 'google' }], name: 'Sego Muebles',  subtitle: 'Google Ads · México',          color: '#f472b6', budgetKey: 'budget_segomuebles' },
   '/poltech':       { sources: [{ sheet: 'Poltech - Google',         channel: 'google' }], name: 'Poltech',       subtitle: 'Google Ads · México',          color: '#f97316', budgetKey: 'budget_poltech' },
-  '/qrwork':        { sources: [{ sheet: 'QrWork - Google',          channel: 'google' },
-                                 { sheet: 'QrWork - Facebook',       channel: 'meta'   }], name: 'QrWork',        subtitle: 'Google Ads + Meta Ads · México', color: '#14b8a6', budgetKey: 'budget_qrwork' },
   '/pieleruedas':   { sources: [{ sheet: 'Piel e Ruedas - Facebook', channel: 'meta'   }], name: 'Piel & Ruedas', subtitle: 'Meta Ads · México',            color: '#10b981', budgetKey: 'budget_pieleruedas' },
   '/realty':        { sources: [{ sheet: 'Realty - Facebook',        channel: 'meta'   }], name: 'Realty',        subtitle: 'Meta Ads · México',            color: '#6366f1', budgetKey: 'budget_realty' },
-  '/labpetrone':    { sources: [{ sheet: 'Laboratorio Petrone - Google', channel: 'google' }], name: 'Laboratorio Petrone', subtitle: 'Google Ads · Laboratorio', color: '#eab308', budgetKey: 'budget_labpetrone' },
   '/drsaab':        { sources: [{ sheet: 'Dr Saab Karam - Google',      channel: 'google' }], name: 'Dr Saab Karam',      subtitle: 'Google Ads · Clínica',     color: '#d946ef', budgetKey: 'budget_drsaab' },
   '/drcesar':       { sources: [{ sheet: 'Dr Cesar Urologo - Google',   channel: 'google' }], name: 'Dr. César Urólogo',  subtitle: 'Google Ads · Urología',    color: '#84cc16', budgetKey: 'budget_drcesar' },
   '/illysium':      { sources: [{ sheet: 'Illysium - Facebook',         channel: 'meta'   }], name: 'Illysium',           subtitle: 'Meta Ads',                 color: '#0ea5e9', budgetKey: 'budget_illysium' },
@@ -327,7 +322,7 @@ const METRICS = [
 ];
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
-const path    = window.location.pathname.replace(/\/$/, '') || '/bjbasculas';
+const path    = window.location.pathname.replace(/\/$/, '') || '/gmmuebles';
 const account = ACCOUNTS[path];
 
 const PLATFORM_LABEL = { google: 'Google Ads', meta: 'Meta Ads' };
@@ -355,7 +350,7 @@ let editingChannel = null;    // canal que se está editando en el modal (null =
 let active  = new Set(['costo', 'conv']);
 let chart   = null;
 
-const accountKey = path.slice(1); // e.g. 'bjbasculas'
+const accountKey = path.slice(1); // e.g. 'gmmuebles'
 
 // Mes actual para el presupuesto
 const NOW        = new Date();
